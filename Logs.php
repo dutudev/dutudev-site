@@ -34,26 +34,17 @@
                     if($i%2!=0){
                         $gray =" gray";
                     }
-                    if($i == 0){
-                        echo "<div class='gameEntry" . $gray . "'>
-                            <div style='display:flex;flex-direction:row'>
-                            <div class='entryTitleDate'>
-                            <p>" . $Logs[$i]['title'] . "</p>
-                            <p class='logDate'>" . date("d-m-Y", strtotime($Logs[$i]['date'])) . "</p>
-                            </div>
-                            <p><b style='color:#a3a3a3;margin-left:1em'>[NEW]</b></p>
-                            </div>
-                            <a href='Log.php?log=" . str_replace(' ', '', $Logs[$i]['title']) . "'>View</a>
-                            </div>";
-                    }else{
-                        echo "<div class='gameEntry" . $gray . "'>
-                            <div class='entryTitleDate'>
-                            <p>" . $Logs[$i]['title'] . "</p>
-                            <p class='logDate'>" . date("d-m-Y", strtotime($Logs[$i]['date'])) . "</p>
-                            </div>
-                            <a href='Log.php?log=" . str_replace(' ', '', $Logs[$i]['title']) . "'>View</a>
-                            </div>";
-                    }
+                    
+                    
+                    echo "<div class='gameEntry" . $gray . "'>";
+                    if(new DateTime("today")->diff(new DateTime($Logs[$i]['date']))->days <= 7) echo "<div style='display:flex;flex-direction:row'>";
+                    echo "<div class='entryTitleDate'>
+                        <p>" . $Logs[$i]['title'] . "</p>
+                        <p class='logDate'>" . date("d-m-Y", strtotime($Logs[$i]['date'])) . "</p></div>";
+                    if(new DateTime("today")->diff(new DateTime($Logs[$i]['date']))->days  <= 7) echo "<p><b style='color:#a3a3a3;margin-left:1em'>[NEW]</b></p></div>";
+                    echo "<a href='Log.php?log=" . str_replace(' ', '', $Logs[$i]['title']) . "'>View</a>
+                        </div>";
+                    
                 }
 
             ?>
